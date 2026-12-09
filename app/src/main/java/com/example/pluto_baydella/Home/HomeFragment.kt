@@ -18,6 +18,7 @@ import com.example.pluto_baydella.Home.pertemuan_5.FifthActivity
 import com.example.pluto_baydella.Home.pertemuan_7.SeventhActivity
 import com.example.pluto_baydella.Home.pertemuan_10.TenthActivity
 import com.example.pluto_baydella.Home.pertemuan_11.EleventhActivity
+import com.example.pluto_baydella.Home.pertemuan_13.ThirteenthActivity
 import com.example.pluto_baydella.Home.photo.PhotoAdapter
 import com.example.pluto_baydella.data.api.CatFactApiClient
 import com.example.pluto_baydella.data.api.PhotoApiClient
@@ -64,7 +65,10 @@ class HomeFragment : Fragment() {
         binding.btnToEleventh.setOnClickListener {
             startActivity(Intent(requireContext(), EleventhActivity::class.java))
         }
-
+        // THIRTEENTH ACTIVITY (PERTEMUAN 14)
+        binding.btnToThirteenth.setOnClickListener {
+            startActivity(Intent(requireContext(), ThirteenthActivity::class.java))
+        }
         // LOGOUT
         binding.btnLogout.setOnClickListener {
             MaterialAlertDialogBuilder(requireContext())
