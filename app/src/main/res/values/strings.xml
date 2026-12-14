@@ -2,4 +2,10 @@
     <string name="app_name">Pluto_Baydella</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello Baydella</string>
+
+    <string name="judul_verifikasi">Verifikasi Nomor</string>
+    <string name="hint_nomor">Masukkan nomor tujuan</string>
+    <string name="tombol_kirim">Kirim</string>
+    <string name="pesan_berhasil">Kode berhasil dikirim! Silahkan periksa nomor Anda</string>
+
 </resources>

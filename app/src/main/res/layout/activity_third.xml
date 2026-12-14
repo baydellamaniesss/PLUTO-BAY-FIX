@@ -1,64 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFF8DC"
-    tools:context=".Home.pertemuan_3.ThirdActivity">
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="@color/abu_gelap">
 
+    <!-- Logo -->
+    <ImageView
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:src="@drawable/logo"
+        android:contentDescription="Logo aplikasi"
+        android:scaleType="fitCenter"
+        android:layout_marginBottom="24dp" />
 
-    <EditText
-        android:id="@+id/inputNoTujuan"
+    <!-- Judul -->
+    <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:ems="10"
-        android:inputType="text"
-        android:text="Nama"
-        app:layout_constraintBottom_toTopOf="@+id/btnKirim"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.497"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.872" />
+        android:text="@string/judul_verifikasi"
+        android:textSize="24sp"
+        android:textColor="@color/putih"
+        android:textStyle="bold"
+        android:fontFamily="sans"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginVertical="12dp"
+        android:layout_marginBottom="24dp" />
 
+    <!-- Input Nomor -->
+    <EditText
+        android:id="@+id/inputNoTujuan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/hint_nomor"
+        android:inputType="phone"
+        android:textColor="@color/putih"
+        android:textColorHint="@color/abu_terang"
+        android:padding="12dp"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp" />
 
+    <!-- Tombol Kirim -->
     <Button
         android:id="@+id/btnKirim"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="50sp"
-        android:layout_marginVertical="50sp"
-        android:backgroundTint="#FFEF1D"
-        android:text="Kirim"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:text="@string/tombol_kirim"
+        android:backgroundTint="@color/oranye"
+        android:textColor="@color/putih"
+        android:layout_marginTop="20dp"
+        android:elevation="6dp"
+        android:visibility="visible" />
 
-
-
-
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Verifikasi"
-        android:textSize="30sp"
-        app:layout_constraintBottom_toTopOf="@+id/inputNoTujuan"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.854" />
-
-
-    <ImageView
-        android:id="@+id/imageView"
-        android:layout_width="74dp"
-        android:layout_height="88dp"
-        app:srcCompat="@drawable/logo"
-        tools:layout_editor_absoluteX="168dp"
-        tools:layout_editor_absoluteY="77dp" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

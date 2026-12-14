@@ -3,4 +3,9 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="abu_gelap">#FF616161</color>
+
+        <color name="abu_terang">#B0BEC5</color>
+        <color name="oranye">#FF7043</color>
+        <color name="putih">#FFFFFF</color>
+
 </resources>

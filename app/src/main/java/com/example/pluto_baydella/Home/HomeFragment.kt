@@ -1,20 +1,21 @@
+
 package com.example.pluto_baydella.Home
 
 import android.content.Context.MODE_PRIVATE
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.pluto_baydella.AuthActivity
 import com.example.pluto_baydella.Home.pertemuan_2.SecondActivity
+import com.example.pluto_baydella.Home.pertemuan_3.ThirdActivity
 import com.example.pluto_baydella.Home.pertemuan_5.FifthActivity
 import com.example.pluto_baydella.Home.pertemuan_7.SeventhActivity
 import com.example.pluto_baydella.Home.pertemuan_10.TenthActivity
@@ -26,66 +27,97 @@ import com.example.pluto_baydella.data.api.PhotoApiClient
 import com.example.pluto_baydella.databinding.FragmentHomeBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.CancellationException
 
 class HomeFragment : Fragment() {
+
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar)
-        (requireActivity() as AppCompatActivity).supportActionBar?.apply {
-            title = "Home"
-        }
+        (requireActivity() as AppCompatActivity)
+            .setSupportActionBar(binding.toolbar)
 
-        val sharedPref = requireContext().getSharedPreferences("user_pref", MODE_PRIVATE)
+        (requireActivity() as AppCompatActivity)
+            .supportActionBar?.apply {
+                title = "Home"
+            }
 
-// PERTEMUAN 2
+        val sharedPref = requireContext()
+            .getSharedPreferences("user_pref", MODE_PRIVATE)
+
+        // PERTEMUAN 2
         binding.btnToSecond.setOnClickListener {
             startActivity(
                 Intent(requireContext(), SecondActivity::class.java)
             )
         }
 
-        // FIFTH ACTIVITY
+        // PERTEMUAN 3
+        binding.btnToThird.setOnClickListener {
+            startActivity(
+                Intent(requireContext(), ThirdActivity::class.java)
+            )
+        }
+
+        // PERTEMUAN 5
         binding.btnToFifth.setOnClickListener {
-            startActivity(Intent(requireContext(), FifthActivity::class.java))
+            startActivity(
+                Intent(requireContext(), FifthActivity::class.java)
+            )
         }
 
-        // SEVENTH ACTIVITY
+        // PERTEMUAN 7
         binding.btnToSixth.setOnClickListener {
-            startActivity(Intent(requireContext(), SeventhActivity::class.java))
+            startActivity(
+                Intent(requireContext(), SeventhActivity::class.java)
+            )
         }
 
-        // TENTH ACTIVITY (PERTEMUAN 10)
+        // PERTEMUAN 10
         binding.btnToNinth.setOnClickListener {
-            startActivity(Intent(requireContext(), TenthActivity::class.java))
+            startActivity(
+                Intent(requireContext(), TenthActivity::class.java)
+            )
         }
 
-        // ELEVENTH ACTIVITY (PERTEMUAN 11)
+        // PERTEMUAN 11
         binding.btnToEleventh.setOnClickListener {
-            startActivity(Intent(requireContext(), EleventhActivity::class.java))
+            startActivity(
+                Intent(requireContext(), EleventhActivity::class.java)
+            )
         }
-        // THIRTEENTH ACTIVITY (PERTEMUAN 14)
+
+        // PERTEMUAN 14
         binding.btnToThirteenth.setOnClickListener {
-            startActivity(Intent(requireContext(), ThirteenthActivity::class.java))
+            startActivity(
+                Intent(requireContext(), ThirteenthActivity::class.java)
+            )
         }
+
         // LOGOUT
         binding.btnLogout.setOnClickListener {
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle("Konfirmasi")
                 .setMessage("Apakah Anda yakin ingin logout?")
                 .setPositiveButton("Ya") { dialog, _ ->
+
                     sharedPref.edit().clear().apply()
 
-                    val intent = Intent(requireContext(), AuthActivity::class.java)
+                    val intent = Intent(
+                        requireContext(),
+                        AuthActivity::class.java
+                    )
+
                     startActivity(intent)
                     requireActivity().finish()
 
@@ -104,43 +136,51 @@ class HomeFragment : Fragment() {
             loadCatFact()
         }
 
+        // LOAD DATA
         loadCatFact()
         loadPhoto()
     }
 
+    // LOAD CAT FACT
     private fun loadCatFact() {
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val response = CatFactApiClient.apiService.getCatFact()
                 binding.tvCatFact.text = "\"${response.fact}\""
+
             } catch (e: Exception) {
+                Log.e("CAT_FACT_ERROR", "Gagal mengambil fakta kucing", e)
                 binding.tvCatFact.text = "Gagal mengambil fakta kucing."
             }
         }
     }
 
+    // LOAD PHOTO
     private fun loadPhoto() {
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val photos = PhotoApiClient.apiService.getPhotos()
+
                 binding.rvGallery.adapter = PhotoAdapter(photos)
+                binding.rvGallery.layoutManager =
+                    GridLayoutManager(requireContext(), 2)
 
-                /** List tampil vertikal */
-                //binding.rvGallery.layoutManager = LinearLayoutManager(requireContext())
-
-                /** List tampil horizontal */
-                //binding.rvGallery.layoutManager =
-               // LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
-
-                /** List tampil grid */
-                binding.rvGallery.layoutManager = GridLayoutManager(requireContext(), 2)
+            } catch (e: CancellationException) {
+                throw e
 
             } catch (e: Exception) {
-                Toast.makeText(requireContext(), "Gagal memuat gambar", Toast.LENGTH_SHORT).show()
+                Log.e("PHOTO_ERROR", "Gagal memuat gambar", e)
+
+                if (isAdded) {
+                    Toast.makeText(
+                        requireContext(),
+                        "Gagal memuat gambar: ${e.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
             }
         }
     }
-
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
