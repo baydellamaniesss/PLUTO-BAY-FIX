@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import com.example.pluto_baydella.AuthActivity
 import com.example.pluto_baydella.Home.pertemuan_2.SecondActivity
 import com.example.pluto_baydella.Home.pertemuan_3.ThirdActivity
+import com.example.pluto_baydella.Home.pertemuan_4.FourthActivity
 import com.example.pluto_baydella.Home.pertemuan_5.FifthActivity
 import com.example.pluto_baydella.Home.pertemuan_7.SeventhActivity
 import com.example.pluto_baydella.Home.pertemuan_10.TenthActivity
@@ -68,7 +69,16 @@ class HomeFragment : Fragment() {
                 Intent(requireContext(), ThirdActivity::class.java)
             )
         }
+// PERTEMUAN 4
+        binding.btnToFourth.setOnClickListener {
+            val intent = Intent(requireContext(), FourthActivity::class.java).apply {
+                putExtra("name", "Politeknik Caltex Riau")
+                putExtra("from", "Rumbai")
+                putExtra("age", 25)
+            }
 
+            startActivity(intent)
+        }
         // PERTEMUAN 5
         binding.btnToFifth.setOnClickListener {
             startActivity(
