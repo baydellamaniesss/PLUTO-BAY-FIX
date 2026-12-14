@@ -15,11 +15,11 @@ class SplashScreenActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         enableEdgeToEdge()
         setContentView(R.layout.activity_splash_screen)
-        val rootView = findViewById<android.view.View>(
-            android.R.id.content
-        )
+
+        val rootView = findViewById<android.view.View>(android.R.id.content)
 
         ViewCompat.setOnApplyWindowInsetsListener(rootView) { view, insets ->
             val systemBars = insets.getInsets(
@@ -37,19 +37,18 @@ class SplashScreenActivity : AppCompatActivity() {
         }
 
         lifecycleScope.launch {
-
-            // Tunggu selama 2 detik
             delay(2000)
 
-            // Pindah ke MainActivity
-            val intent = Intent(
-                this@SplashScreenActivity,
+            val sharedPref = getSharedPreferences("user_pref", MODE_PRIVATE)
+            val isLogin = sharedPref.getBoolean("isLogin", false)
+
+            val destination = if (isLogin) {
                 MainActivity::class.java
-            )
+            } else {
+                AuthActivity::class.java
+            }
 
-            startActivity(intent)
-
-            // Tutup SplashScreenActivity
+            startActivity(Intent(this@SplashScreenActivity, destination))
             finish()
         }
     }
