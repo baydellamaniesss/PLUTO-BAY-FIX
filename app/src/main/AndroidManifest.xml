@@ -23,9 +23,11 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Pluto_Baydella">
         <activity
+            android:name=".Home.pertemuan_10.WidgetActivity"
+            android:exported="false" />
+        <activity
             android:name=".Home.pertemuan_3.ThirdResultActivity"
             android:exported="false" />
-
         <activity
             android:name=".Home.pertemuan_13.ThirteenthActivity"
             android:exported="false" /> <!-- HALAMAN PERTAMA -->
@@ -72,6 +74,7 @@
             android:name=".Home.pertemuan_11.EleventhActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
         <activity
             android:name=".Message.tutorial.TutorialMessageActivity"
             android:exported="false" />
@@ -81,6 +84,7 @@
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>

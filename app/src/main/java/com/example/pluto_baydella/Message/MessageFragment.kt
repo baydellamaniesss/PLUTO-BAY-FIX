@@ -1,3 +1,4 @@
+
 package com.example.pluto_baydella.Message
 
 import android.content.Intent
@@ -12,9 +13,11 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.example.pluto_baydella.R
 import com.example.pluto_baydella.Message.tutorial.TutorialMessageActivity
+import com.example.pluto_baydella.Home.pertemuan_10.WidgetActivity
 import com.example.pluto_baydella.databinding.FragmentMessageBinding
 
 class MessageFragment : Fragment() {
+
     private var _binding: FragmentMessageBinding? = null
     private val binding get() = _binding!!
 
@@ -32,7 +35,8 @@ class MessageFragment : Fragment() {
     )
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentMessageBinding.inflate(inflater, container, false)
@@ -43,9 +47,11 @@ class MessageFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         (requireActivity() as AppCompatActivity).setSupportActionBar(binding.toolbar)
+
         (requireActivity() as AppCompatActivity).supportActionBar?.apply {
             title = "Message"
         }
+
         setHasOptionsMenu(true)
 
         val adapter = MessageAdapter(requireContext(), messageList)
@@ -59,9 +65,19 @@ class MessageFragment : Fragment() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             R.id.action_tutorial -> {
-                startActivity(Intent(requireContext(), TutorialMessageActivity::class.java))
+                startActivity(
+                    Intent(requireContext(), TutorialMessageActivity::class.java)
+                )
                 true
             }
+
+            R.id.action_widget -> {
+                startActivity(
+                    Intent(requireContext(), WidgetActivity::class.java)
+                )
+                true
+            }
+
             else -> super.onOptionsItemSelected(item)
         }
     }
