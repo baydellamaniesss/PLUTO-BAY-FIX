@@ -22,12 +22,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Pluto_Baydella">
-        <activity
-            android:name=".Home.pertemuan_13.ThirteenthTabsAdapter"
-            android:exported="false" />
-        <activity
-            android:name=".Home.pertemuan_13.ThirteenthActivity"
-            android:exported="false" />
+
         <activity
             android:name=".Home.pertemuan_13.ThirteenthActivity"
             android:exported="false" /> <!-- HALAMAN PERTAMA -->
@@ -45,6 +40,11 @@
             android:name=".MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" /> <!-- AUTH ACTIVITY -->
+
+        <activity
+            android:name=".Home.pertemuan_2.SecondActivity"
+            android:exported="false" />
+
         <activity
             android:name=".AuthActivity"
             android:exported="false"

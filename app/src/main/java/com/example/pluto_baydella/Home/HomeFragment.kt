@@ -14,6 +14,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.pluto_baydella.AuthActivity
+import com.example.pluto_baydella.Home.pertemuan_2.SecondActivity
 import com.example.pluto_baydella.Home.pertemuan_5.FifthActivity
 import com.example.pluto_baydella.Home.pertemuan_7.SeventhActivity
 import com.example.pluto_baydella.Home.pertemuan_10.TenthActivity
@@ -45,6 +46,13 @@ class HomeFragment : Fragment() {
         }
 
         val sharedPref = requireContext().getSharedPreferences("user_pref", MODE_PRIVATE)
+
+// PERTEMUAN 2
+        binding.btnToSecond.setOnClickListener {
+            startActivity(
+                Intent(requireContext(), SecondActivity::class.java)
+            )
+        }
 
         // FIFTH ACTIVITY
         binding.btnToFifth.setOnClickListener {
